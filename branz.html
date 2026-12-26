@@ -1,0 +1,2987 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GILBRAN MUHAMMAD HAKIM — PELAJAR</title>
+  <meta name="description" content="Portofolio personal GILBRAN MUHAMMAD HAKIM, seorang pelajar." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23020308'/%3E%3Cellipse cx='16' cy='16' rx='12' ry='4.5' transform='rotate(-18 16 16)' fill='none' stroke='%2338bdf8' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='5.5' fill='%23000000' stroke='%23bae6fd' stroke-width='1.5'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+/* =========================================
+   Space Portfolio Design System (Vanilla CSS)
+   Deep Obsidian Black + Sapphire-Ice Blue Glow
+   ========================================= */
+
+:root {
+  --bg-void: #020308;
+  --bg-deep: #040712;
+  --surface-glass: rgba(8, 14, 30, 0.56);
+  --surface-glass-strong: rgba(5, 10, 24, 0.78);
+  --surface-hover: rgba(14, 24, 48, 0.68);
+
+  --text-primary: #f1f5f9;
+  --text-secondary: #9fb0c9;
+  --text-muted: #6f82a0;
+
+  --blue-bright: #7dd3fc;
+  --blue-accent: #38bdf8;
+  --blue-core: #2563eb;
+  --blue-glow: rgba(56, 189, 248, 0.34);
+  --blue-glow-soft: rgba(37, 99, 235, 0.18);
+
+  --border-subtle: rgba(148, 186, 235, 0.12);
+  --border-highlight: rgba(186, 230, 253, 0.24);
+
+  --font-display: 'Space Grotesk', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-pill: 9999px;
+
+  --nav-height: 54px;
+  --container-max: 1120px;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-void);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  position: relative;
+  min-height: 100vh;
+  background-color: transparent;
+  color: var(--text-primary);
+  overflow-x: hidden;
+  line-height: 1.65;
+}
+
+main,
+.site-footer {
+  position: relative;
+  z-index: 1;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+textarea {
+  font-family: inherit;
+  color: inherit;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+::selection {
+  background: rgba(56, 189, 248, 0.28);
+  color: #ffffff;
+}
+
+/* =========================================
+   Backdrop Canvas, Vignette & Grain Texture
+   ========================================= */
+
+.space-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  display: block;
+}
+
+.cosmic-vignette {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 0%, rgba(12, 28, 64, 0.14), transparent 65%),
+    radial-gradient(ellipse 95% 95% at 50% 50%, transparent 52%, rgba(1, 2, 6, 0.62) 100%);
+}
+
+.cosmic-noise {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* =========================================
+   Floating Centered Navbar with Blue Glow
+   ========================================= */
+
+.navbar-shell {
+  position: fixed;
+  top: 20px;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: center;
+  padding: 0 14px;
+  pointer-events: none;
+}
+
+.navbar {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: var(--nav-height);
+  padding: 6px 8px 6px 14px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(180deg, rgba(10, 20, 44, 0.78) 0%, rgba(4, 9, 22, 0.84) 100%);
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  border: 1px solid rgba(125, 211, 252, 0.28);
+  box-shadow:
+    0 0 0 1px rgba(56, 189, 248, 0.08),
+    0 0 24px rgba(56, 189, 248, 0.28),
+    0 0 56px rgba(37, 99, 235, 0.22),
+    0 12px 36px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(224, 242, 254, 0.22);
+  max-width: 100%;
+  transition: box-shadow 0.4s var(--ease-out), border-color 0.4s var(--ease-out), background 0.4s var(--ease-out);
+}
+
+.navbar.scrolled {
+  border-color: rgba(125, 211, 252, 0.36);
+  box-shadow:
+    0 0 0 1px rgba(56, 189, 248, 0.14),
+    0 0 32px rgba(56, 189, 248, 0.36),
+    0 0 70px rgba(37, 99, 235, 0.26),
+    0 14px 40px rgba(0, 0, 0, 0.68),
+    inset 0 1px 0 rgba(224, 242, 254, 0.28);
+}
+
+.nav-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding-right: 12px;
+  margin-right: 2px;
+  border-right: 1px solid rgba(148, 186, 235, 0.18);
+  flex-shrink: 0;
+}
+
+.nav-brand-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #e0f2fe 0%, #38bdf8 55%, #1d4ed8 100%);
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.9), 0 0 22px rgba(56, 189, 248, 0.45);
+}
+
+.nav-brand-text {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.875rem;
+  letter-spacing: 0.06em;
+  color: #f8fafc;
+}
+
+.nav-links {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.nav-links::-webkit-scrollbar {
+  display: none;
+}
+
+.nav-indicator {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(180deg, rgba(56, 189, 248, 0.22) 0%, rgba(37, 99, 235, 0.16) 100%);
+  border: 1px solid rgba(125, 211, 252, 0.34);
+  box-shadow: 0 0 16px rgba(56, 189, 248, 0.25), inset 0 1px 0 rgba(224, 242, 254, 0.2);
+  pointer-events: none;
+  transition: transform 0.35s var(--ease-out), width 0.35s var(--ease-out), opacity 0.25s ease;
+  opacity: 0;
+}
+
+.nav-link {
+  position: relative;
+  z-index: 1;
+  padding: 8px 14px;
+  border-radius: var(--radius-pill);
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  transition: color 0.25s ease, text-shadow 0.25s ease;
+}
+
+.nav-link:hover {
+  color: #f8fafc;
+  text-shadow: 0 0 14px rgba(125, 211, 252, 0.55);
+}
+
+.nav-link.active {
+  color: #f0f9ff;
+  text-shadow: 0 0 12px rgba(125, 211, 252, 0.5);
+}
+
+/* =========================================
+   Layout Helpers & Sections
+   ========================================= */
+
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.content-section {
+  position: relative;
+  padding: 104px 0;
+  scroll-margin-top: 84px;
+}
+
+.section-header {
+  max-width: 680px;
+  margin-bottom: 52px;
+}
+
+.section-index {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--blue-bright);
+  margin-bottom: 14px;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 4vw, 2.85rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  color: #f8fafc;
+}
+
+.section-subtitle {
+  margin-top: 14px;
+  font-size: 1rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+/* =========================================
+   Buttons
+   ========================================= */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 13px 24px;
+  border-radius: var(--radius-pill);
+  font-size: 0.92rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: transform 0.25s var(--ease-out), box-shadow 0.3s var(--ease-out), background 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+}
+
+.btn:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.btn-primary {
+  background: linear-gradient(180deg, rgba(56, 189, 248, 0.92) 0%, rgba(37, 99, 235, 0.92) 100%);
+  color: #f8fafc;
+  border-color: rgba(186, 230, 253, 0.45);
+  box-shadow:
+    0 0 24px rgba(56, 189, 248, 0.32),
+    0 10px 26px rgba(2, 6, 23, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.32);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 0 36px rgba(56, 189, 248, 0.5),
+    0 14px 32px rgba(2, 6, 23, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.42);
+}
+
+.btn-ghost {
+  background: rgba(8, 15, 32, 0.56);
+  color: #e2e8f0;
+  border-color: rgba(148, 186, 235, 0.22);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.btn-ghost:hover {
+  transform: translateY(-2px);
+  background: rgba(16, 28, 56, 0.72);
+  border-color: rgba(125, 211, 252, 0.4);
+  color: #ffffff;
+}
+
+/* =========================================
+   Hero Section
+   ========================================= */
+
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 120px 24px 80px;
+}
+
+.hero-content {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+}
+
+.hero-greeting {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--blue-bright);
+  margin-bottom: 18px;
+  text-shadow: 0 0 18px rgba(56, 189, 248, 0.45);
+}
+
+.hero-name {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 9vw, 6.4rem);
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+  color: #f8fafc;
+  max-width: 12ch;
+  text-shadow:
+    0 2px 30px rgba(0, 0, 0, 0.75),
+    0 0 56px rgba(56, 189, 248, 0.14);
+}
+
+.hero-typewriter {
+  margin-top: 22px;
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 3.2vw, 2.05rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  min-height: 1.5em;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.typewriter-prefix {
+  color: var(--text-secondary);
+}
+
+.typewriter-word {
+  color: var(--blue-bright);
+  text-shadow: 0 0 22px rgba(56, 189, 248, 0.48);
+}
+
+.typewriter-cursor {
+  display: inline-block;
+  width: 2.5px;
+  height: 1.05em;
+  margin-left: 4px;
+  background-color: var(--blue-accent);
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.9);
+  border-radius: 2px;
+  animation: blinkCursor 0.95s steps(1, end) infinite;
+}
+
+@keyframes blinkCursor {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+.hero-tagline {
+  margin-top: 22px;
+  max-width: 520px;
+  font-size: clamp(0.96rem, 1.5vw, 1.08rem);
+  color: #a9bbd4;
+  line-height: 1.72;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.85);
+}
+
+.hero-actions {
+  margin-top: 36px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.scroll-cue {
+  position: absolute;
+  left: 50%;
+  bottom: 26px;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  transition: color 0.3s ease;
+  z-index: 2;
+}
+
+.scroll-cue:hover {
+  color: var(--blue-bright);
+}
+
+.scroll-cue-line {
+  width: 1px;
+  height: 36px;
+  background: linear-gradient(180deg, rgba(125, 211, 252, 0.8) 0%, transparent 100%);
+  animation: driftCue 2.2s ease-in-out infinite;
+}
+
+@keyframes driftCue {
+  0%, 100% { transform: translateY(0); opacity: 0.9; }
+  50% { transform: translateY(7px); opacity: 0.35; }
+}
+
+/* =========================================
+   About Me Section
+   ========================================= */
+
+.about-grid {
+  display: grid;
+  grid-template-columns: minmax(260px, 370px) minmax(0, 1fr);
+  gap: 56px;
+  align-items: center;
+}
+
+.portrait-frame {
+  position: relative;
+  padding: 14px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(160deg, rgba(14, 24, 48, 0.65) 0%, rgba(4, 8, 20, 0.82) 100%);
+  border: 1px solid var(--border-subtle);
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.62),
+    inset 0 1px 0 rgba(224, 242, 254, 0.14);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  transition: transform 0.5s var(--ease-out), border-color 0.4s ease;
+}
+
+.portrait-frame:hover {
+  transform: translateY(-4px);
+  border-color: rgba(125, 211, 252, 0.28);
+}
+
+.portrait-orbit {
+  position: absolute;
+  inset: -14px;
+  border-radius: 34px;
+  border: 1px solid rgba(56, 189, 248, 0.14);
+  mask-image: linear-gradient(135deg, black 0%, transparent 42%, transparent 58%, black 100%);
+  -webkit-mask-image: linear-gradient(135deg, black 0%, transparent 42%, transparent 58%, black 100%);
+  pointer-events: none;
+  animation: slowOrbitPulse 12s ease-in-out infinite;
+}
+
+@keyframes slowOrbitPulse {
+  0%, 100% { opacity: 0.55; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.015); }
+}
+
+.portrait-image-wrap {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  aspect-ratio: 3 / 4;
+  background-color: #050a16;
+}
+
+.portrait-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 18%;
+  transition: transform 0.7s var(--ease-out);
+}
+
+.portrait-frame:hover .portrait-image {
+  transform: scale(1.03);
+}
+
+.portrait-image-wrap::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 58%, rgba(2, 4, 12, 0.72) 100%);
+  pointer-events: none;
+}
+
+.portrait-caption {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding: 14px 4px 2px;
+}
+
+.caption-name {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.98rem;
+  color: #f8fafc;
+}
+
+.caption-role {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--blue-bright);
+  text-align: right;
+}
+
+.about-lead {
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 2.5vw, 1.7rem);
+  font-weight: 500;
+  line-height: 1.42;
+  letter-spacing: -0.02em;
+  color: #f1f5f9;
+  margin-bottom: 20px;
+}
+
+.about-body {
+  font-size: 1rem;
+  line-height: 1.8;
+  color: var(--text-secondary);
+  margin-bottom: 34px;
+}
+
+.about-meta {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px 28px;
+  padding-top: 26px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.meta-item dt {
+  font-family: var(--font-mono);
+  font-size: 0.73rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 5px;
+}
+
+.meta-item dd {
+  font-size: 0.96rem;
+  font-weight: 500;
+  color: #e2e8f0;
+}
+
+/* =========================================
+   Education Timeline
+   ========================================= */
+
+.timeline {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding-left: 34px;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  top: 12px;
+  bottom: 12px;
+  left: 9px;
+  width: 1px;
+  background: linear-gradient(180deg, rgba(56, 189, 248, 0.7) 0%, rgba(56, 189, 248, 0.25) 75%, transparent 100%);
+}
+
+.timeline-item {
+  position: relative;
+  padding: 26px 28px;
+  border-radius: var(--radius-md);
+  background: var(--surface-glass);
+  border: 1px solid var(--border-subtle);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: inset 0 1px 0 rgba(224, 242, 254, 0.1);
+  transition: transform 0.35s var(--ease-out), border-color 0.35s ease, background 0.35s ease;
+}
+
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  top: 32px;
+  left: -30px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #e0f2fe;
+  box-shadow: 0 0 0 5px rgba(2, 3, 8, 0.95), 0 0 18px rgba(56, 189, 248, 0.9);
+  transition: transform 0.35s var(--ease-out), box-shadow 0.35s ease;
+}
+
+.timeline-item:hover {
+  transform: translateX(4px);
+  background: var(--surface-hover);
+  border-color: rgba(125, 211, 252, 0.28);
+}
+
+.timeline-item:hover::before {
+  transform: scale(1.22);
+  box-shadow: 0 0 0 5px rgba(2, 3, 8, 0.95), 0 0 26px rgba(56, 189, 248, 1);
+}
+
+.timeline-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px 16px;
+  margin-bottom: 8px;
+}
+
+.timeline-period {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  color: var(--blue-bright);
+}
+
+.timeline-score {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.timeline-school {
+  font-family: var(--font-display);
+  font-size: 1.28rem;
+  font-weight: 600;
+  color: #f8fafc;
+  letter-spacing: -0.015em;
+}
+
+.timeline-degree {
+  font-size: 0.95rem;
+  color: #b7c8df;
+  margin-top: 2px;
+  margin-bottom: 10px;
+}
+
+.timeline-desc {
+  font-size: 0.93rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+/* =========================================
+   Achievements Grid
+   ========================================= */
+
+.achievements-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.achievement-card {
+  position: relative;
+  padding: 28px;
+  border-radius: var(--radius-md);
+  background: var(--surface-glass);
+  border: 1px solid var(--border-subtle);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: inset 0 1px 0 rgba(224, 242, 254, 0.1);
+  overflow: hidden;
+  transition: transform 0.35s var(--ease-out), border-color 0.35s ease, background 0.35s ease;
+}
+
+.achievement-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 0%), rgba(56, 189, 248, 0.1), transparent 65%);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+
+.achievement-card:hover {
+  transform: translateY(-4px);
+  background: var(--surface-hover);
+  border-color: rgba(125, 211, 252, 0.3);
+}
+
+.achievement-card:hover::after {
+  opacity: 1;
+}
+
+.achievement-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.achievement-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(56, 189, 248, 0.1);
+  border: 1px solid rgba(125, 211, 252, 0.2);
+  color: var(--blue-bright);
+}
+
+.achievement-year {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.achievement-title {
+  font-family: var(--font-display);
+  font-size: 1.18rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: #f8fafc;
+  margin-bottom: 8px;
+}
+
+.achievement-org {
+  font-size: 0.84rem;
+  color: var(--blue-bright);
+  margin-bottom: 12px;
+}
+
+.achievement-desc {
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+  line-height: 1.68;
+}
+
+.journey-gallery {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.journey-gallery-group {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.journey-gallery-portraits {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: min(100%, 560px);
+  margin-inline: auto;
+}
+
+.journey-card {
+  min-width: 0;
+  padding: 18px;
+  border-radius: var(--radius-md);
+  background: var(--surface-glass);
+  border: 1px solid var(--border-subtle);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: inset 0 1px 0 rgba(224, 242, 254, 0.1);
+  transition: transform 0.35s var(--ease-out), border-color 0.35s ease, background 0.35s ease;
+}
+
+.journey-card-portrait {
+  grid-column: auto;
+}
+
+.journey-card:hover {
+  transform: translateY(-4px);
+  background: var(--surface-hover);
+  border-color: rgba(125, 211, 252, 0.3);
+}
+
+.journey-photo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 1px solid var(--border-subtle);
+}
+
+.journey-photo-button {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+
+.journey-photo-button:focus-visible {
+  outline: 2px solid var(--blue-bright);
+  outline-offset: 4px;
+}
+
+.space-click-animation {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+  animation: space-overlay-fade 2.25s ease-out both;
+}
+
+.space-effect-item {
+  position: absolute;
+  z-index: 2;
+  font-size: clamp(2.6rem, 7vw, 4.6rem);
+  line-height: 1;
+  filter: drop-shadow(0 0 18px rgba(125, 211, 252, 1));
+  animation: object-pop 2.1s cubic-bezier(0.16, 0.75, 0.25, 1) both;
+}
+
+.space-spark {
+  position: absolute;
+  z-index: 1;
+  color: #fde68a;
+  font-size: clamp(1.1rem, 3vw, 2rem);
+  text-shadow: 0 0 18px #facc15, 0 0 34px rgba(250, 204, 21, 0.9);
+  animation: star-burst 1.8s ease-out both;
+}
+
+.space-particle-field .space-spark:nth-child(1) { left: 12%; top: 48%; --spark-x: -55px; --spark-y: -64px; }
+.space-particle-field .space-spark:nth-child(2) { left: 78%; top: 40%; --spark-x: 58px; --spark-y: -58px; animation-delay: 0.04s; }
+.space-particle-field .space-spark:nth-child(3) { left: 34%; top: 16%; --spark-x: -34px; --spark-y: -46px; animation-delay: 0.08s; }
+.space-particle-field .space-spark:nth-child(4) { left: 63%; top: 68%; --spark-x: 48px; --spark-y: 40px; animation-delay: 0.12s; }
+.space-particle-field .space-spark:nth-child(5) { left: 18%; top: 76%; --spark-x: -46px; --spark-y: 38px; animation-delay: 0.16s; }
+.space-particle-field .space-spark:nth-child(6) { left: 88%; top: 72%; --spark-x: 34px; --spark-y: 44px; animation-delay: 0.2s; }
+.space-particle-field .space-spark:nth-child(7) { left: 49%; top: 38%; --spark-x: -10px; --spark-y: -70px; animation-delay: 0.24s; }
+.space-particle-field .space-spark:nth-child(8) { left: 6%; top: 22%; --spark-x: -38px; --spark-y: -32px; animation-delay: 0.28s; }
+
+.space-effect-rocket { background: radial-gradient(ellipse at 50% 100%, rgba(249, 115, 22, 0.36), transparent 58%); }
+.space-effect-rocket .space-effect-item { left: 50%; bottom: 5%; animation-name: rocket-launch; }
+.space-rocket-flame {
+  position: absolute;
+  left: calc(50% - 9px);
+  bottom: 8%;
+  width: 18px;
+  height: 45%;
+  border-radius: 50%;
+  background: linear-gradient(to top, transparent, #fb923c 34%, #fde68a 76%, transparent);
+  filter: blur(5px);
+  animation: rocket-flame 1.4s ease-out both;
+}
+
+.space-effect-orbit { background: radial-gradient(circle at center, rgba(96, 165, 250, 0.26), transparent 67%); }
+.space-effect-orbit .space-effect-item { left: 50%; top: 50%; animation-name: planet-pop; }
+.space-orbit-ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 72%;
+  height: 40%;
+  border: 4px solid rgba(186, 230, 253, 0.92);
+  border-radius: 50%;
+  box-shadow: 0 0 14px #38bdf8, inset 0 0 12px rgba(56, 189, 248, 0.5);
+  animation: orbit-spin 2s linear both;
+}
+.space-orbit-ring-secondary { width: 90%; height: 54%; border-color: rgba(192, 132, 252, 0.82); animation-direction: reverse; }
+.space-satellite { position: absolute; right: 15%; top: 14%; font-size: 2rem; animation: satellite-drift 2s ease-out both; }
+
+.space-effect-supernova { background: radial-gradient(circle at center, rgba(251, 146, 60, 0.48), rgba(168, 85, 247, 0.18) 30%, transparent 68%); }
+.space-burst-core {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #fff7ad;
+  box-shadow: 0 0 18px 10px #facc15, 0 0 48px 24px #f97316, 0 0 90px 40px rgba(192, 132, 252, 0.78);
+  animation: supernova-core 1.7s ease-out both;
+}
+.space-burst-ray {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 5px;
+  height: 48%;
+  border-radius: 50%;
+  background: linear-gradient(to bottom, #fff7ad, #fb923c 55%, transparent);
+  transform-origin: center top;
+  animation: supernova-ray 1.7s ease-out both;
+}
+.space-burst-ray:nth-child(1) { --ray-angle: 0deg; }
+.space-burst-ray:nth-child(2) { --ray-angle: 45deg; }
+.space-burst-ray:nth-child(3) { --ray-angle: 90deg; }
+.space-burst-ray:nth-child(4) { --ray-angle: 135deg; }
+.space-burst-ray:nth-child(5) { --ray-angle: 180deg; }
+.space-burst-ray:nth-child(6) { --ray-angle: 225deg; }
+.space-burst-ray:nth-child(7) { --ray-angle: 270deg; }
+.space-burst-ray:nth-child(8) { --ray-angle: 315deg; }
+
+.space-effect-meteor { background: radial-gradient(ellipse at 85% 12%, rgba(56, 189, 248, 0.35), transparent 55%); }
+.space-meteor {
+  position: absolute;
+  left: 5%;
+  top: 5%;
+  font-size: clamp(2.7rem, 8vw, 5rem);
+  filter: drop-shadow(0 0 18px #7dd3fc);
+  animation: meteor-cross 1.6s cubic-bezier(0.2, 0.65, 0.2, 1) both;
+}
+.space-meteor-trail {
+  position: absolute;
+  left: 9%;
+  top: 18%;
+  width: 58%;
+  height: 6px;
+  border-radius: 50%;
+  background: linear-gradient(90deg, transparent, #7dd3fc, #fff);
+  box-shadow: 0 0 16px #38bdf8, 0 0 30px #818cf8;
+  transform: rotate(34deg);
+  transform-origin: left center;
+  animation: meteor-trail 1.6s ease-out both;
+}
+
+.space-effect-warp { background: radial-gradient(ellipse at center, rgba(129, 140, 248, 0.3), transparent 70%); }
+.space-ufo { left: 50%; top: 50%; animation-name: ufo-hover; }
+.space-warp-line {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 4px;
+  height: 3px;
+  border-radius: 50%;
+  background: #e0f2fe;
+  box-shadow: 0 0 10px 3px #38bdf8;
+  animation: warp-streak 1.5s ease-out both;
+}
+.space-warp-line:nth-child(1) { --warp-angle: 0deg; }
+.space-warp-line:nth-child(2) { --warp-angle: 36deg; animation-delay: 0.04s; }
+.space-warp-line:nth-child(3) { --warp-angle: 72deg; animation-delay: 0.08s; }
+.space-warp-line:nth-child(4) { --warp-angle: 108deg; animation-delay: 0.12s; }
+.space-warp-line:nth-child(5) { --warp-angle: 144deg; animation-delay: 0.16s; }
+.space-warp-line:nth-child(6) { --warp-angle: 180deg; animation-delay: 0.2s; }
+.space-warp-line:nth-child(7) { --warp-angle: 216deg; animation-delay: 0.24s; }
+.space-warp-line:nth-child(8) { --warp-angle: 252deg; animation-delay: 0.28s; }
+.space-warp-line:nth-child(9) { --warp-angle: 288deg; animation-delay: 0.32s; }
+.space-warp-line:nth-child(10) { --warp-angle: 324deg; animation-delay: 0.36s; }
+
+.space-effect-constellation { background: radial-gradient(ellipse at 50% 50%, rgba(99, 102, 241, 0.36), transparent 74%); }
+.space-astronaut { left: 50%; bottom: 12%; animation-name: astronaut-takeoff; }
+.space-constellation-star { position: absolute; color: #fff; font-size: 1.8rem; text-shadow: 0 0 16px #c4b5fd, 0 0 30px #818cf8; animation: constellation-twinkle 1.8s ease-in-out both; }
+.space-constellation-star:nth-child(1) { left: 15%; top: 20%; }
+.space-constellation-star:nth-child(2) { left: 45%; top: 12%; animation-delay: 0.12s; }
+.space-constellation-star:nth-child(3) { left: 78%; top: 28%; animation-delay: 0.24s; }
+.space-constellation-star:nth-child(4) { left: 29%; top: 57%; animation-delay: 0.36s; }
+.space-constellation-star:nth-child(5) { left: 71%; top: 68%; animation-delay: 0.48s; }
+.space-constellation-link { position: absolute; height: 2px; transform-origin: left center; background: linear-gradient(90deg, #c4b5fd, rgba(196, 181, 253, 0.08)); box-shadow: 0 0 8px #818cf8; animation: constellation-connect 1.7s ease-out both; }
+.space-constellation-link:nth-child(1) { left: 18%; top: 24%; width: 34%; --line-angle: -12deg; }
+.space-constellation-link:nth-child(2) { left: 48%; top: 17%; width: 36%; --line-angle: 24deg; }
+.space-constellation-link:nth-child(3) { left: 20%; top: 29%; width: 34%; --line-angle: 53deg; }
+.space-constellation-link:nth-child(4) { left: 48%; top: 25%; width: 48%; --line-angle: 65deg; }
+
+@keyframes object-pop {
+  0% { opacity: 0; transform: translate(-50%, 24px) scale(0.45) rotate(-18deg); }
+  22%, 62% { opacity: 1; }
+  100% { opacity: 0; transform: translate(-50%, -32px) scale(1.35) rotate(18deg); }
+}
+
+@keyframes rocket-launch {
+  0% { opacity: 0; transform: translate(-50%, 40px) rotate(-24deg) scale(0.5); }
+  18%, 62% { opacity: 1; }
+  100% { opacity: 0; transform: translate(calc(-50% + 68px), -180%) rotate(24deg) scale(1.2); }
+}
+
+@keyframes rocket-flame {
+  0% { opacity: 0; transform: scaleY(0.2); }
+  22%, 58% { opacity: 1; transform: scaleY(1.25); }
+  100% { opacity: 0; transform: scaleY(0.1); }
+}
+
+@keyframes planet-pop {
+  0% { opacity: 0; transform: translate(-50%, -50%) rotate(-40deg) scale(0.2); }
+  22%, 70% { opacity: 1; }
+  100% { opacity: 0; transform: translate(-50%, -50%) rotate(50deg) scale(1.5); }
+}
+
+@keyframes orbit-spin {
+  0% { opacity: 0; transform: translate(-50%, -50%) rotate(-40deg) scale(0.35); }
+  25%, 68% { opacity: 1; }
+  100% { opacity: 0; transform: translate(-50%, -50%) rotate(320deg) scale(1.2); }
+}
+
+@keyframes satellite-drift {
+  0% { opacity: 0; transform: translate(-25px, 30px) rotate(-40deg) scale(0.4); }
+  30%, 70% { opacity: 1; }
+  100% { opacity: 0; transform: translate(35px, -38px) rotate(55deg) scale(1.3); }
+}
+
+@keyframes supernova-core {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.1); }
+  20%, 55% { opacity: 1; transform: translate(-50%, -50%) scale(1.15); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(2.4); }
+}
+
+@keyframes supernova-ray {
+  0% { opacity: 0; transform: rotate(var(--ray-angle)) scaleY(0.08); }
+  25% { opacity: 1; }
+  100% { opacity: 0; transform: rotate(var(--ray-angle)) scaleY(1.5); }
+}
+
+@keyframes meteor-cross {
+  0% { opacity: 0; transform: translate(-20%, -20%) rotate(-25deg) scale(0.45); }
+  20%, 55% { opacity: 1; }
+  100% { opacity: 0; transform: translate(125%, 125%) rotate(18deg) scale(1.5); }
+}
+
+@keyframes meteor-trail {
+  0% { opacity: 0; transform: rotate(34deg) scaleX(0.08); }
+  20%, 55% { opacity: 1; transform: rotate(34deg) scaleX(1.15); }
+  100% { opacity: 0; transform: rotate(34deg) scaleX(0.1); }
+}
+
+@keyframes ufo-hover {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.3); }
+  20%, 70% { opacity: 1; transform: translate(-50%, -58%) scale(1.2); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(0.55); }
+}
+
+@keyframes warp-streak {
+  0% { opacity: 0; transform: rotate(var(--warp-angle)) translateX(0) scaleX(1); }
+  25% { opacity: 1; }
+  100% { opacity: 0; transform: rotate(var(--warp-angle)) translateX(150px) scaleX(18); }
+}
+
+@keyframes constellation-twinkle {
+  0% { opacity: 0; transform: scale(0.15); }
+  35%, 72% { opacity: 1; transform: scale(1.5); }
+  100% { opacity: 0; transform: scale(0.4); }
+}
+
+@keyframes constellation-connect {
+  0% { opacity: 0; transform: rotate(var(--line-angle)) scaleX(0); }
+  38%, 72% { opacity: 1; }
+  100% { opacity: 0; transform: rotate(var(--line-angle)) scaleX(1.15); }
+}
+
+@keyframes astronaut-takeoff {
+  0% { opacity: 0; transform: translate(-50%, 35%) rotate(-12deg) scale(0.55); }
+  18% { opacity: 1; }
+  100% { opacity: 0; transform: translate(calc(-50% + 22px), -150%) rotate(18deg) scale(1.3); }
+}
+
+@keyframes star-burst {
+  0% { opacity: 0; transform: scale(0.2) rotate(0); }
+  20% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--spark-x), var(--spark-y)) scale(2) rotate(210deg); }
+}
+
+@keyframes space-overlay-fade {
+  0%, 70% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .space-click-animation,
+  .space-click-animation * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+.journey-card-portrait .journey-photo {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+}
+
+.journey-story-label {
+  display: block;
+  margin: 16px 0 8px;
+  color: var(--blue-bright);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.journey-story {
+  display: block;
+  width: 100%;
+  min-height: 132px;
+  padding: 12px;
+  resize: vertical;
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  background: rgba(2, 6, 18, 0.72);
+  color: var(--text-primary);
+  font: inherit;
+  line-height: 1.65;
+}
+
+.journey-story::placeholder {
+  color: var(--text-muted);
+}
+
+.closing-popup {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  width: min(100%, 900px);
+  min-height: 240px;
+  margin: 0 auto;
+  padding: clamp(32px, 7vw, 72px);
+  overflow: hidden;
+  border: 1px solid rgba(125, 211, 252, 0.5);
+  border-radius: 28px;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(56, 189, 248, 0.3), transparent 62%),
+    linear-gradient(140deg, rgba(18, 38, 78, 0.94), rgba(5, 11, 28, 0.96));
+  box-shadow:
+    0 0 0 1px rgba(56, 189, 248, 0.15),
+    0 0 50px rgba(37, 99, 235, 0.28),
+    inset 0 1px 0 rgba(224, 242, 254, 0.2);
+  text-align: center;
+  opacity: 0;
+  transform: translateY(36px) scale(0.82);
+}
+
+.closing-popup::before,
+.closing-popup::after {
+  position: absolute;
+  z-index: -1;
+  color: rgba(186, 230, 253, 0.76);
+  text-shadow: 0 0 18px rgba(56, 189, 248, 0.95);
+  pointer-events: none;
+  animation: closing-twinkle 2.4s ease-in-out infinite;
+}
+
+.closing-popup::before {
+  content: "✦";
+  top: 16%;
+  left: 9%;
+  font-size: clamp(1.6rem, 4vw, 2.5rem);
+}
+
+.closing-popup::after {
+  content: "✧";
+  right: 10%;
+  bottom: 14%;
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  animation-delay: 0.65s;
+}
+
+.closing-popup.is-visible {
+  animation: closing-popup-pop 950ms cubic-bezier(0.2, 1.35, 0.35, 1) both;
+}
+
+.closing-popup-text {
+  max-width: 760px;
+  margin: 0;
+  color: #f0f9ff;
+  font-family: var(--font-display);
+  font-size: clamp(1.55rem, 4vw, 2.7rem);
+  font-weight: 800;
+  line-height: 1.35;
+  letter-spacing: 0.035em;
+  text-shadow: 0 0 20px rgba(56, 189, 248, 0.48);
+}
+
+@keyframes closing-popup-pop {
+  0% { opacity: 0; transform: translateY(44px) scale(0.72) rotateX(-14deg); }
+  68% { opacity: 1; transform: translateY(-10px) scale(1.045) rotateX(3deg); }
+  84% { transform: translateY(3px) scale(0.99) rotateX(0); }
+  100% { opacity: 1; transform: translateY(0) scale(1) rotateX(0); }
+}
+
+@keyframes closing-twinkle {
+  0%, 100% { opacity: 0.48; transform: scale(0.8) rotate(-12deg); }
+  50% { opacity: 1; transform: scale(1.2) rotate(12deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .closing-popup.is-visible,
+  .closing-popup::before,
+  .closing-popup::after {
+    animation: none;
+  }
+}
+
+/* =========================================
+   Footer
+   ========================================= */
+
+.site-footer {
+  padding: 80px 0 44px;
+  border-top: 1px solid rgba(148, 186, 235, 0.12);
+  background: linear-gradient(180deg, transparent 0%, rgba(2, 5, 14, 0.85) 100%);
+}
+
+.footer-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 28px;
+  padding-bottom: 42px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.footer-heading {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 3.2vw, 2.3rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: #f8fafc;
+}
+
+.footer-desc {
+  margin-top: 10px;
+  max-width: 520px;
+  color: var(--text-secondary);
+  font-size: 0.96rem;
+}
+
+.footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding-top: 26px;
+}
+
+.footer-copy {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
+}
+
+.social-link {
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+  transition: color 0.25s ease;
+}
+
+.social-link:hover {
+  color: var(--blue-bright);
+}
+
+.edit-trigger {
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(125, 211, 252, 0.24);
+  background: rgba(10, 22, 46, 0.55);
+  color: var(--blue-bright);
+  font-size: 0.78rem;
+  font-family: var(--font-mono);
+  cursor: pointer;
+  transition: background 0.25s ease, border-color 0.25s ease;
+}
+
+.edit-trigger:hover {
+  background: rgba(56, 189, 248, 0.16);
+  border-color: rgba(125, 211, 252, 0.48);
+}
+
+/* =========================================
+   Quick Customize Modal
+   ========================================= */
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(1, 3, 10, 0.78);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal-backdrop[hidden] {
+  display: none;
+}
+
+.modal-panel {
+  width: 100%;
+  max-width: 540px;
+  max-height: 92vh;
+  overflow-y: auto;
+  padding: 24px 26px 26px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(180deg, rgba(8, 16, 36, 0.97) 0%, rgba(4, 9, 22, 0.99) 100%);
+  border: 1px solid rgba(125, 211, 252, 0.26);
+  box-shadow: 0 0 40px rgba(56, 189, 248, 0.16), 0 30px 80px rgba(0, 0, 0, 0.75);
+  scrollbar-width: thin;
+  scrollbar-color: rgba(56, 189, 248, 0.35) transparent;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.modal-header h3 {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  color: #f8fafc;
+}
+
+.modal-subtitle {
+  margin-top: 4px;
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+}
+
+.modal-close {
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--border-subtle);
+  background: rgba(148, 186, 235, 0.08);
+  color: var(--text-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.modal-close:hover {
+  color: #ffffff;
+  border-color: rgba(125, 211, 252, 0.4);
+}
+
+.modal-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.form-row {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.form-row label {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: #cbd5e1;
+}
+
+.form-row input,
+.form-row textarea {
+  width: 100%;
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(148, 186, 235, 0.2);
+  background: rgba(2, 6, 18, 0.72);
+  font-size: 0.9rem;
+  color: #f1f5f9;
+  outline: none;
+  resize: vertical;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.form-row input:focus,
+.form-row textarea:focus {
+  border-color: rgba(56, 189, 248, 0.65);
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.14);
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 8px;
+  padding-top: 4px;
+}
+
+/* =========================================
+   Scroll Reveal Animations
+   ========================================= */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.75s var(--ease-out), transform 0.75s var(--ease-out);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* =========================================
+   Responsive Breakpoints
+   ========================================= */
+
+@media (max-width: 960px) {
+  .journey-gallery-group {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .about-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 38px;
+  }
+
+  .portrait-frame {
+    max-width: 360px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+}
+
+@media (max-width: 720px) {
+  .journey-gallery-group {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .journey-gallery-portraits {
+    width: 100%;
+  }
+
+  .content-section {
+    padding: 76px 0;
+  }
+
+}
+
+@media (max-width: 580px) {
+  .navbar-shell {
+    top: 14px;
+    padding: 0 8px;
+  }
+
+  .navbar {
+    height: 46px;
+    padding: 4px 6px 4px 10px;
+    gap: 4px;
+  }
+
+  .nav-brand {
+    padding-right: 8px;
+    margin-right: 0;
+    gap: 5px;
+  }
+
+  .nav-brand-text {
+    display: none;
+  }
+
+  .nav-links {
+    gap: 0;
+  }
+
+  .nav-link {
+    padding: 6px 8px;
+    font-size: 0.72rem;
+    letter-spacing: -0.01em;
+  }
+
+  .form-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero {
+    padding: 108px 20px 76px;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+  }
+
+  .about-meta {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .timeline {
+    padding-left: 26px;
+  }
+
+  .timeline::before {
+    left: 6px;
+  }
+
+  .timeline-item {
+    padding: 20px;
+  }
+
+  .timeline-item::before {
+    left: -25px;
+    top: 26px;
+    width: 10px;
+    height: 10px;
+  }
+
+  .footer-top {
+    align-items: flex-start;
+  }
+
+  .modal-actions {
+    flex-direction: column-reverse;
+  }
+
+  .modal-actions .btn {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .closing-popup {
+    opacity: 1;
+    transform: none;
+  }
+
+  .typewriter-cursor,
+  .scroll-cue-line,
+  .portrait-orbit {
+    animation: none;
+  }
+}
+
+  </style>
+</head>
+<body>
+  <!-- Animated Space & Black Hole Backdrop -->
+  <canvas id="spaceCanvas" class="space-canvas" aria-hidden="true"></canvas>
+  <div class="cosmic-vignette" aria-hidden="true"></div>
+  <div class="cosmic-noise" aria-hidden="true"></div>
+
+  <!-- Floating Centered Navbar with Blue Glow -->
+  <header class="navbar-shell" id="navbarShell">
+    <nav class="navbar" id="floatingNav" aria-label="Navigasi utama">
+      <a href="#beranda" class="nav-brand" aria-label="Kembali ke beranda">
+        <span class="nav-brand-dot" aria-hidden="true"></span>
+        <span class="nav-brand-text" id="navInitials">RP</span>
+      </a>
+      <div class="nav-links" id="navLinks">
+        <span class="nav-indicator" id="navIndicator" aria-hidden="true"></span>
+        <a href="#beranda" class="nav-link active" data-section="beranda">Beranda</a>
+        <a href="#tentang" class="nav-link" data-section="tentang">Tentang</a>
+        <a href="#pendidikan" class="nav-link" data-section="pendidikan">Pendidikan</a>
+        <a href="#prestasi" class="nav-link" data-section="prestasi">Prestasi</a>
+        <a href="#penutup" class="nav-link" data-section="penutup">Penutup</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section id="beranda" class="hero section-observe">
+      <div class="hero-content">
+        <p class="hero-greeting" id="heroGreeting">Halo, selamat datang di orbit saya</p>
+        <h1 class="hero-name" id="heroName">GILBRAN MUHAMMAD HAKIM</h1>
+        <div class="hero-typewriter" aria-live="polite">
+          <span class="typewriter-prefix">Saya seorang&nbsp;</span>
+          <span class="typewriter-word" id="typewriterText"></span><span class="typewriter-cursor" aria-hidden="true"></span>
+        </div>
+        <p class="hero-tagline" id="heroTagline">
+          TIDAK ADA ORANG BODOH YANG ADA HANYA ORANG YANG TAKUT UNTUK MEMULAI SEGALANYA, DUNIA MASIH LUAS MASIH BANYAKYANG HARUS KITA PELAJARI.
+        </p>
+        <div class="hero-actions">
+          <a href="#tentang" class="btn btn-primary" id="btnExploreAbout">
+            <span>Kenali Lebih Dekat</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14"></path>
+              <path d="m12 5 7 7-7 7"></path>
+            </svg>
+          </a>
+          <a href="#prestasi" class="btn btn-ghost" id="btnExploreAchievements">Lihat Prestasi</a>
+        </div>
+      </div>
+
+      <a href="#tentang" class="scroll-cue" aria-label="Gulir ke bagian Tentang Saya">
+        <span class="scroll-cue-line"></span>
+        <span class="scroll-cue-label">Gulir</span>
+      </a>
+    </section>
+
+    <!-- About Me Section -->
+    <section id="tentang" class="content-section section-observe">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-index">01 / Tentang Saya</span>
+          <h2 class="section-title">Di Balik Layar &amp; Baris Kode</h2>
+        </div>
+
+        <div class="about-grid">
+          <div class="portrait-column reveal">
+            <div class="portrait-frame">
+              <div class="portrait-orbit" aria-hidden="true"></div>
+              <div class="portrait-image-wrap">
+                <img src="assets/profile.jpg" alt="Foto profil GILBRAN MUHAMMAD HAKIM" id="profileImage" class="portrait-image" />
+              </div>
+              <div class="portrait-caption">
+                <span class="caption-name" id="cardName">GILBRAN MUHAMMAD HAKIM</span>
+                <span class="caption-role" id="cardStatus">Tersedia untuk Kolaborasi</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="about-copy-column reveal">
+            <p class="about-lead" id="aboutLead">
+              Saya hanyalah manusia biasa yang hanya ingin sukses dengan cara saya sendiri
+            </p>
+            <p class="about-body" id="aboutBody">
+              Sejak saya terlahir untuk belajar, saya belajar banyak hal yang sebelumnya saya tidak ketahui dan pelajaran paling berkesan bagi saya adalah MENGENAL DUNIA BARIS BERBARIS
+            </p>
+
+            <dl class="about-meta">
+              <div class="meta-item">
+                <dt>Lokasi</dt>
+                <dd id="metaLocation">Bandung, Indonesia</dd>
+              </div>
+              <div class="meta-item">
+                <dt>Fokus Utama</dt>
+                <dd id="metaFocus">Frontend &amp; Web Development</dd>
+              </div>
+              <div class="meta-item">
+                <dt>Teknologi Favorit</dt>
+                <dd id="metaStack">HTML, CSS, JavaScript, React</dd>
+              </div>
+              <div class="meta-item">
+                <dt>Minat Pribadi</dt>
+                <dd id="metaInterest">Astronomi, UI/UX, Open Source</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="pendidikan" class="content-section section-observe">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-index">02 / Riwayat Pendidikan</span>
+          <h2 class="section-title">Jejak Akademik &amp; Pembelajaran</h2>
+          <p class="section-subtitle">
+            Setiap tahap pendidikan membentuk cara saya berpikir terstruktur, bekerja dalam tim, dan terus bertumbuh di dunia teknologi.
+          </p>
+        </div>
+
+        <div class="timeline" id="educationList">
+          <!-- Populated dynamically from PORTFOLIO_DATA -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Achievements Section -->
+    <section id="prestasi" class="content-section section-observe">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-index">03 / Prestasi</span>
+          <h2 class="section-title">Prestasi dan Perkembangan di Setiap Perjalanan Hidup Saya</h2>
+          <p class="section-subtitle">
+            Foto-foto perjalanan saya, dengan ruang untuk menuliskan cerita di balik setiap momen.
+          </p>
+        </div>
+
+        <div class="journey-gallery" id="achievementsList">
+          <!-- Photo gallery populated when the page loads -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Closing Section -->
+    <section id="penutup" class="content-section section-observe">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-index">04 / Penutup</span>
+          <h2 class="section-title">Terima Kasih Telah Berkunjung</h2>
+        </div>
+        <div class="closing-popup reveal">
+          <p class="closing-popup-text">TERIMAKASIH SUDAH MENYEMPATKAN HADIR DI WEBSITE INI.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimal Contact Footer -->
+  <footer id="kontak" class="site-footer">
+    <div class="container footer-inner reveal">
+      <div class="footer-top">
+        <div>
+          <span class="section-index">Mari Terhubung</span>
+          <h2 class="footer-heading">Siap berkolaborasi di misi berikutnya?</h2>
+          <p class="footer-desc">
+            Terbuka untuk diskusi proyek, peluang magang, freelance, atau sekadar berbincang seputar web development dan luar angkasa.
+          </p>
+        </div>
+        <div class="footer-cta-group">
+          <a href="mailto:halo@rakapratama.dev" id="footerEmailLink" class="btn btn-primary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+            </svg>
+            <span id="footerEmailText">halo@rakapratama.dev</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-copy">&copy; <span id="currentYear">2026</span> <span id="footerName">GILBRAN MUHAMMAD HAKIM</span>. Dibuat dengan kode &amp; rasa ingin tahu.</p>
+        <div class="footer-links">
+          <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="GitHub">GitHub</a>
+          <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="LinkedIn">LinkedIn</a>
+          <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Instagram">Instagram</a>
+          <button type="button" class="edit-trigger" id="openEditorBtn">Sesuaikan Data</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Quick Customize Modal -->
+  <div class="modal-backdrop" id="editorModal" hidden aria-hidden="true">
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="editorTitle">
+      <div class="modal-header">
+        <div>
+          <h3 id="editorTitle">Sesuaikan Portofolio</h3>
+          <p class="modal-subtitle">Ubah data pribadi langsung di sini dan pratinjau seketika (tersimpan di browser Anda).</p>
+        </div>
+        <button type="button" class="modal-close" id="closeEditorBtn" aria-label="Tutup jendela">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 6 6 18"></path>
+            <path d="m6 6 12 12"></path>
+          </svg>
+        </button>
+      </div>
+      <form id="editorForm" class="modal-form">
+        <div class="form-row">
+          <label for="inputName">Nama Lengkap</label>
+          <input type="text" id="inputName" name="name" placeholder="Nama lengkap Anda" required />
+        </div>
+        <div class="form-row">
+          <label for="inputRoles">Teks Mengetik Bergantian (pisahkan dengan koma)</label>
+          <input type="text" id="inputRoles" name="roles" placeholder="Junior Developer, UI/UX Enthusiast, ..." required />
+        </div>
+        <div class="form-row">
+          <label for="inputTagline">Tagline Hero</label>
+          <textarea id="inputTagline" name="tagline" rows="2"></textarea>
+        </div>
+        <div class="form-grid">
+          <div class="form-row">
+            <label for="inputLocation">Lokasi</label>
+            <input type="text" id="inputLocation" name="location" />
+          </div>
+          <div class="form-row">
+            <label for="inputEmail">Email Kontak</label>
+            <input type="email" id="inputEmail" name="email" />
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" id="resetEditorBtn">Reset Default</button>
+          <button type="submit" class="btn btn-primary">Terapkan Perubahan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+/* =========================================
+   Konfigurasi Data Portofolio (Mudah Diedit)
+   ========================================= */
+
+const DEFAULT_PORTFOLIO_DATA = {
+  name: 'GILBRAN MUHAMMAD HAKIM',
+  initials: 'GMH',
+  greeting: 'Halo, selamat datang di orbit saya',
+  roles: ['PELAJAR,STUDENT,CANDIDATE PRESIDENT'],
+  tagline:
+    'TIDAK ADA ORANG BODOH YANG ADA HANYA ORANG YANG TAKUT UNTUK MEMULAI SEGALANYA, DUNIA MASIH LUAS MASIH BANYAKYANG HARUS KITA PELAJARI.',
+  aboutLead:
+    'Saya hanyalah manusia biasa yang hanya ingin sukses dengan cara saya sendiri',
+  aboutBody:
+    'Sejak saya terlahir untuk belajar, saya belajar banyak hal yang sebelumnya saya tidak ketahui dan pelajaran paling berkesan bagi saya adalah MENGENAL DUNIA BARIS BERBARIS',
+  status: 'sedia magnum sebelum main',
+  location: 'Cimahi, Jawa Barat',
+  focus: 'MAMA',
+  stack: 'Tiktok, instagram, Whatsapp',
+  interest: 'Dunia baris, management, organisasi',
+  instagram: '@BRANZ.999',
+  vision:
+    '“ubah kehidupan dan mulai belajar, terus belajar tanpa batas, dan meninggalkan karya yang bernilai di setiap fase perjalanan.”',
+  education: [
+    {
+      period: '2024 – Sekarang',
+      score: 'IPK 3.84 / 4.00',
+      school: 'SMKN 1 CIMAHI',
+      degree: 'Sekolah Menengah Kejuruan',
+      description:
+        'belajar bagaimana caranya flaring pipa tembaga, dan coding bareng pa anang belajar water heater dengan pa deni jamkos dengan teman teman nga bedo dengan beruk,opik,ojan dan rehan.'
+    },
+    {
+      period: '2021 – 2024',
+      score: 'JUARA HARAPAN UTAMA 3, JUARA UTAMA 2 DLL',
+      school: 'Mts NURUL FALAH',
+      degree: 'Sekolah Menengah Pertama',
+      description:
+        'di suruh pulang buat mandi sama bu nura, di hasut teman buat nyoba hal yang mungkin orang lain bilang bisa membuat saya menjadi orang gila.'
+    },
+    {
+      period: '2016 – 2021',
+      score: 'Ke serempet motor',
+      school: 'MI NURUL FALAH',
+      degree: 'Pendidikan dasar Pertama',
+      description:
+        'Pertama kali mengenal, banyak teman baru, dan di umur segitu saya masih tida tau apa arti dari belajar'
+    }
+  ],
+  achievements: [
+    {
+      year: '2025',
+      title: 'Juara 1 Hackathon Web Nusantara',
+      org: 'Nusantara Dev Summit',
+      description:
+        'Membangun aplikasi pembelajaran interaktif berbasis web dalam 24 jam bersama tim 3 orang dengan performa aksesibilitas tinggi.',
+      icon: 'trophy'
+    },
+    {
+      year: '2024',
+      title: 'Finalis Nasional Kompetisi Pemrograman',
+      org: 'ICPC Regional Indonesia',
+      description:
+        'Meraih peringkat 15 besar nasional dalam pemecahan masalah algoritma, optimasi, dan struktur data kompetitif.',
+      icon: 'star'
+    },
+    {
+      year: '2024',
+      title: 'Best UI/UX Design Award',
+      org: 'Campus Tech Fest',
+      description:
+        'Diapresiasi atas desain antarmuka modern yang intuitif dan responsif untuk platform kolaborasi komunitas mahasiswa.',
+      icon: 'spark'
+    },
+    {
+      year: '2023',
+      title: 'Sertifikasi Front-End Web Developer',
+      org: 'Akademi Teknologi Digital',
+      description:
+        'Lulus dengan predikat sangat memuaskan dalam penguasaan HTML semantik, CSS responsif, JavaScript modern, dan aksesibilitas.',
+      icon: 'award'
+    }
+  ],
+  goals: [
+    {
+      phase: 'Jangka Pendek',
+      number: '01',
+      title: 'Menguasai Fondasi Full-Stack Modern',
+      description:
+        'Memperdalam arsitektur frontend, performa web, backend API, serta berkontribusi aktif pada proyek open source bersama komunitas global.'
+    },
+    {
+      phase: 'Jangka Menengah',
+      number: '02',
+      title: 'Membangun Produk Digital Berdampak',
+      description:
+        'Bekerja sebagai Software Engineer profesional dan meluncurkan aplikasi web yang membantu pelajar maupun pelaku usaha kecil di Indonesia.'
+    },
+    {
+      phase: 'Jangka Panjang',
+      number: '03',
+      title: 'Menginspirasi Generasi Developer Baru',
+      description:
+        'Menjadi mentor teknologi dan memimpin tim rekayasa perangkat lunak yang menciptakan inovasi inklusif, berkelanjutan, dan mendunia.'
+    }
+  ]
+};
+
+const STORAGE_KEY = 'space_portfolio_custom_v1';
+const LIFE_JOURNEY_STORIES_KEY = 'life_journey_stories_v1';
+const LIFE_JOURNEY_PHOTOS = [
+  {
+    id: 'waterfall-portrait',
+    src: 'assets/journey/journey-portrait.jpeg',
+    alt: 'Berfoto bersama teman-teman di air terjun',
+    layout: 'portrait',
+    effect: 'rocket'
+  },
+  {
+    id: 'portrait-replacement',
+    src: 'assets/journey/journey-portrait-replacement.jpeg',
+    alt: 'Berfoto bersama teman mengenakan seragam',
+    layout: 'portrait',
+    effect: 'orbit'
+  },
+  {
+    id: 'landscape-trophy',
+    src: 'assets/journey/journey-landscape-1.jpeg',
+    alt: 'Foto bersama teman-teman setelah kegiatan sekolah',
+    layout: 'landscape',
+    effect: 'supernova'
+  },
+  {
+    id: 'landscape-volleyball',
+    src: 'assets/journey/journey-landscape-2.jpeg',
+    alt: 'Foto bersama tim bola voli',
+    layout: 'landscape',
+    effect: 'meteor'
+  },
+  {
+    id: 'landscape-costumes',
+    src: 'assets/journey/journey-landscape-3.jpeg',
+    alt: 'Foto bersama teman-teman mengenakan seragam pertunjukan',
+    layout: 'landscape',
+    effect: 'warp'
+  },
+  {
+    id: 'landscape-school',
+    src: 'assets/journey/journey-landscape-4.jpeg',
+    alt: 'Foto bersama teman-teman di halaman sekolah',
+    layout: 'landscape',
+    effect: 'constellation'
+  }
+];
+
+function loadLifeJourneyStories() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(LIFE_JOURNEY_STORIES_KEY) || '[]');
+    const removedPhotoIds = [
+      'portrait-bos-padang',
+      'portrait-yellow-shirt',
+      'portrait-red-shirt',
+      'portrait-brown-outfit',
+      'portrait-friends-shop',
+      'portrait-friends-outdoors'
+    ];
+    if (Array.isArray(saved)) {
+      const previousPhotoIds = [
+        'waterfall-portrait',
+        'landscape-trophy',
+        'landscape-volleyball',
+        'landscape-costumes',
+        'landscape-school'
+      ];
+      const migrated = {};
+      saved.forEach((story, index) => {
+        if (previousPhotoIds[index]) migrated[previousPhotoIds[index]] = String(story || '');
+      });
+      removedPhotoIds.forEach((photoId) => delete migrated[photoId]);
+      localStorage.setItem(LIFE_JOURNEY_STORIES_KEY, JSON.stringify(migrated));
+      return migrated;
+    }
+    const stories = saved && typeof saved === 'object' ? saved : {};
+    removedPhotoIds.forEach((photoId) => delete stories[photoId]);
+    localStorage.setItem(LIFE_JOURNEY_STORIES_KEY, JSON.stringify(stories));
+    return stories;
+  } catch (error) {
+    console.error('Gagal memuat cerita foto dari penyimpanan browser.', error);
+    return {};
+  }
+}
+
+let lifeJourneyStories = loadLifeJourneyStories();
+
+function loadPortfolioData() {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (!saved) return structuredClone(DEFAULT_PORTFOLIO_DATA);
+    const parsed = JSON.parse(saved);
+    const data = {
+      ...structuredClone(DEFAULT_PORTFOLIO_DATA),
+      ...parsed
+    };
+    if (data.name === 'Raka Pratama') data.name = DEFAULT_PORTFOLIO_DATA.name;
+    if (data.initials === 'RP') data.initials = DEFAULT_PORTFOLIO_DATA.initials;
+    if (Array.isArray(data.roles) && data.roles[0] === 'Junior Developer') {
+      data.roles = DEFAULT_PORTFOLIO_DATA.roles;
+    }
+    if (data.tagline === 'Menjelajahi semesta kode untuk merancang pengalaman web yang elegan, cepat, dan memberi manfaat nyata bagi banyak orang.') {
+      data.tagline = DEFAULT_PORTFOLIO_DATA.tagline;
+    }
+    data.aboutLead = DEFAULT_PORTFOLIO_DATA.aboutLead;
+    data.aboutBody = DEFAULT_PORTFOLIO_DATA.aboutBody;
+    return data;
+  } catch {
+    return structuredClone(DEFAULT_PORTFOLIO_DATA);
+  }
+}
+
+let activeData = loadPortfolioData();
+
+/* =========================================
+   Icon SVG Helpers
+   ========================================= */
+
+const ICONS = {
+  trophy:
+    '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path><path d="M4 22h16"></path><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path></svg>',
+  star:
+    '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>',
+  spark:
+    '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"></path></svg>',
+  award:
+    '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"></circle><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"></path></svg>'
+};
+
+function getInitials(name) {
+  const parts = String(name || 'RP').trim().split(/\s+/).filter(Boolean);
+  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+  return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+}
+
+function escapeHtml(str) {
+  return String(str)
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;')
+    .replaceAll("'", '&#39;');
+}
+
+/* =========================================
+   Render Content
+   ========================================= */
+
+function renderPortfolio(data) {
+  document.title = `${data.name} — ${data.roles[0] || 'Developer'}`;
+  document.getElementById('navInitials').textContent = getInitials(data.name);
+  document.getElementById('heroGreeting').textContent = data.greeting;
+  document.getElementById('heroName').textContent = data.name;
+  document.getElementById('heroTagline').textContent = data.tagline;
+
+  const profileImg = document.getElementById('profileImage');
+  if (profileImg) profileImg.alt = `Foto profil ${data.name}`;
+
+  document.getElementById('cardName').textContent = data.name;
+  document.getElementById('cardStatus').textContent = data.status;
+  document.getElementById('aboutLead').textContent = data.aboutLead;
+  document.getElementById('aboutBody').textContent = data.aboutBody;
+  document.getElementById('metaLocation').textContent = data.location;
+  document.getElementById('metaFocus').textContent = data.focus;
+  document.getElementById('metaStack').textContent = data.stack;
+  document.getElementById('metaInterest').textContent = data.interest;
+  const emailLink = document.getElementById('footerEmailLink');
+  emailLink.href = `mailto:${data.email}`;
+  document.getElementById('footerEmailText').textContent = data.email;
+  document.getElementById('footerName').textContent = data.name;
+  document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+  // Education timeline
+  const eduContainer = document.getElementById('educationList');
+  eduContainer.innerHTML = data.education
+    .map(
+      (item) => `
+      <article class="timeline-item reveal">
+        <div class="timeline-top">
+          <span class="timeline-period">${escapeHtml(item.period)}</span>
+          <span class="timeline-score">${escapeHtml(item.score)}</span>
+        </div>
+        <h3 class="timeline-school">${escapeHtml(item.school)}</h3>
+        <p class="timeline-degree">${escapeHtml(item.degree)}</p>
+        <p class="timeline-desc">${escapeHtml(item.description)}</p>
+      </article>`
+    )
+    .join('');
+
+  // Life journey photo gallery
+  const achContainer = document.getElementById('achievementsList');
+  const portraitPhotos = LIFE_JOURNEY_PHOTOS.filter((photo) => photo.layout === 'portrait');
+  const landscapePhotos = LIFE_JOURNEY_PHOTOS.filter((photo) => photo.layout === 'landscape');
+  const renderJourneyCards = (photos, startIndex) => photos
+    .map((photo, index) => `
+      <article class="journey-card ${photo.layout === 'portrait' ? 'journey-card-portrait' : ''} reveal">
+        <button class="journey-photo-button" type="button" data-space-effect="${photo.effect}" aria-label="Putar animasi luar angkasa pada foto: ${escapeHtml(photo.alt)}">
+          <img class="journey-photo" src="${photo.src}" alt="${escapeHtml(photo.alt)}" loading="lazy" />
+        </button>
+        <label class="journey-story-label" for="journeyStory${startIndex + index + 1}">Cerita foto ${startIndex + index + 1}</label>
+        <textarea
+          class="journey-story"
+          id="journeyStory${startIndex + index + 1}"
+          data-journey-story="${escapeHtml(photo.id)}"
+          rows="5"
+          placeholder="Tuliskan cerita atau sejarah di balik foto ini..."
+        >${escapeHtml(lifeJourneyStories[photo.id] || '')}</textarea>
+      </article>`
+    )
+    .join('');
+  achContainer.innerHTML = `
+    <div class="journey-gallery-group journey-gallery-portraits">${renderJourneyCards(portraitPhotos, 0)}</div>
+    <div class="journey-gallery-group journey-gallery-landscapes">${renderJourneyCards(landscapePhotos, portraitPhotos.length)}</div>
+  `;
+  const spaceParticlesMarkup = '✦ ✧ ★ ✦ ✧ ★ ✦ ✧'
+    .split(' ')
+    .map((star) => `<span class="space-spark">${star}</span>`)
+    .join('');
+  const spaceEffectMarkup = {
+    rocket: `
+      <span class="space-effect-item">🚀</span>
+      <span class="space-rocket-flame"></span>
+      <span class="space-particle-field">${spaceParticlesMarkup}</span>
+    `,
+    orbit: `
+      <span class="space-effect-item">🪐</span>
+      <span class="space-orbit-ring"></span>
+      <span class="space-orbit-ring space-orbit-ring-secondary"></span>
+      <span class="space-satellite">🛰️</span>
+      <span class="space-particle-field">${spaceParticlesMarkup}</span>
+    `,
+    supernova: `
+      <span class="space-burst-core"></span>
+      <span class="space-burst-rays">${'<span class="space-burst-ray"></span>'.repeat(8)}</span>
+      <span class="space-particle-field">${spaceParticlesMarkup}</span>
+    `,
+    meteor: `
+      <span class="space-meteor">🌠</span>
+      <span class="space-meteor-trail"></span>
+      <span class="space-particle-field">${spaceParticlesMarkup}</span>
+    `,
+    warp: `
+      <span class="space-effect-item space-ufo">🛸</span>
+      <span class="space-warp-field">${'<span class="space-warp-line"></span>'.repeat(10)}</span>
+      <span class="space-particle-field">${spaceParticlesMarkup}</span>
+    `,
+    constellation: `
+      <span class="space-astronaut">🧑‍🚀</span>
+      <span class="space-constellation-stars">${'<span class="space-constellation-star">✦</span>'.repeat(5)}</span>
+      <span class="space-constellation-links">${'<span class="space-constellation-link"></span>'.repeat(4)}</span>
+    `
+  };
+  achContainer.querySelectorAll('.journey-photo-button').forEach((photoButton) => {
+    photoButton.addEventListener('click', () => {
+      photoButton.querySelector('.space-click-animation')?.remove();
+      const animation = document.createElement('span');
+      const effect = photoButton.dataset.spaceEffect;
+      animation.className = `space-click-animation space-effect-${effect}`;
+      animation.setAttribute('aria-hidden', 'true');
+      animation.innerHTML = spaceEffectMarkup[effect] || '';
+      photoButton.appendChild(animation);
+      animation.addEventListener('animationend', () => animation.remove(), { once: true });
+    });
+  });
+  achContainer.querySelectorAll('[data-journey-story]').forEach((storyField) => {
+    storyField.addEventListener('input', () => {
+      lifeJourneyStories[storyField.dataset.journeyStory] = storyField.value;
+      try {
+        localStorage.setItem(LIFE_JOURNEY_STORIES_KEY, JSON.stringify(lifeJourneyStories));
+      } catch (error) {
+        console.error('Gagal menyimpan cerita foto di browser ini.', error);
+      }
+    });
+  });
+
+  bindCardSpotlights();
+  observeReveals();
+}
+
+/* =========================================
+   Rotating Typewriter Engine
+   ========================================= */
+
+let typewriterTimer = null;
+
+function startTypewriter(words) {
+  const el = document.getElementById('typewriterText');
+  if (!el) return;
+  if (typewriterTimer) clearTimeout(typewriterTimer);
+
+  const list = Array.isArray(words) && words.length > 0 ? words : ['Junior Developer'];
+  let wordIndex = 0;
+  let charIndex = 0;
+  let deleting = false;
+
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (prefersReduced) {
+    el.textContent = list[0];
+    return;
+  }
+
+  function tick() {
+    const current = list[wordIndex % list.length];
+    if (!deleting) {
+      charIndex++;
+      el.textContent = current.slice(0, charIndex);
+      if (charIndex === current.length) {
+        deleting = true;
+        typewriterTimer = setTimeout(tick, 1750);
+        return;
+      }
+      typewriterTimer = setTimeout(tick, 72 + Math.random() * 48);
+    } else {
+      charIndex--;
+      el.textContent = current.slice(0, charIndex);
+      if (charIndex === 0) {
+        deleting = false;
+        wordIndex = (wordIndex + 1) % list.length;
+        typewriterTimer = setTimeout(tick, 320);
+        return;
+      }
+      typewriterTimer = setTimeout(tick, 38 + Math.random() * 24);
+    }
+  }
+
+  el.textContent = '';
+  typewriterTimer = setTimeout(tick, 360);
+}
+
+/* =========================================
+   Floating Navbar Active Indicator
+   ========================================= */
+
+function initNavbar() {
+  const nav = document.getElementById('floatingNav');
+  const indicator = document.getElementById('navIndicator');
+  const links = Array.from(document.querySelectorAll('.nav-link'));
+  const sections = Array.from(document.querySelectorAll('.section-observe'));
+
+  function moveIndicator(linkEl) {
+    if (!linkEl || !indicator) return;
+    indicator.style.width = `${linkEl.offsetWidth}px`;
+    indicator.style.transform = `translateX(${linkEl.offsetLeft}px)`;
+    indicator.style.opacity = '1';
+  }
+
+  function setActive(sectionId) {
+    const target = links.find((l) => l.dataset.section === sectionId);
+    if (!target) return;
+    links.forEach((l) => l.classList.toggle('active', l === target));
+    moveIndicator(target);
+  }
+
+  // Initial position after layout settles
+  requestAnimationFrame(() => {
+    setActive('beranda');
+  });
+
+  window.addEventListener('resize', () => {
+    const active = links.find((l) => l.classList.contains('active')) || links[0];
+    moveIndicator(active);
+  });
+
+  window.addEventListener(
+    'scroll',
+    () => {
+      nav.classList.toggle('scrolled', window.scrollY > 30);
+    },
+    { passive: true }
+  );
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      const visible = entries
+        .filter((e) => e.isIntersecting)
+        .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+      if (visible.length > 0) {
+        setActive(visible[0].target.id);
+      }
+    },
+    {
+      rootMargin: '-32% 0px -48% 0px',
+      threshold: [0.1, 0.35, 0.6]
+    }
+  );
+
+  sections.forEach((sec) => observer.observe(sec));
+}
+
+/* =========================================
+   Scroll Reveal & Card Spotlight
+   ========================================= */
+
+let revealObserver = null;
+
+function observeReveals() {
+  const items = document.querySelectorAll('.reveal');
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (prefersReduced) {
+    items.forEach((el) => el.classList.add('is-visible'));
+    return;
+  }
+
+  if (revealObserver) revealObserver.disconnect();
+  revealObserver = new IntersectionObserver(
+    (entries, obs) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          obs.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.14, rootMargin: '0px 0px -40px 0px' }
+  );
+
+  items.forEach((el, idx) => {
+    if (!el.classList.contains('is-visible')) {
+      el.style.transitionDelay = `${Math.min((idx % 3) * 70, 140)}ms`;
+      revealObserver.observe(el);
+    }
+  });
+}
+
+function bindCardSpotlights() {
+  document.querySelectorAll('.achievement-card').forEach((card) => {
+    card.addEventListener('pointermove', (e) => {
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+      card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+    });
+  });
+}
+
+/* =========================================
+   Quick Customize Modal
+   ========================================= */
+
+function initEditorModal() {
+  const modal = document.getElementById('editorModal');
+  const openBtn = document.getElementById('openEditorBtn');
+  const closeBtn = document.getElementById('closeEditorBtn');
+  const resetBtn = document.getElementById('resetEditorBtn');
+  const form = document.getElementById('editorForm');
+
+  function openModal() {
+    document.getElementById('inputName').value = activeData.name;
+    document.getElementById('inputRoles').value = activeData.roles.join(', ');
+    document.getElementById('inputTagline').value = activeData.tagline;
+    document.getElementById('inputLocation').value = activeData.location;
+    document.getElementById('inputEmail').value = activeData.email;
+    modal.hidden = false;
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal() {
+    modal.hidden = true;
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+
+  openBtn.addEventListener('click', openModal);
+  closeBtn.addEventListener('click', closeModal);
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) closeModal();
+  });
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !modal.hidden) closeModal();
+  });
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const rolesRaw = document.getElementById('inputRoles').value;
+    const roles = rolesRaw
+      .split(',')
+      .map((s) => s.trim())
+      .filter(Boolean);
+
+    activeData = {
+      ...activeData,
+      name: document.getElementById('inputName').value.trim() || DEFAULT_PORTFOLIO_DATA.name,
+      roles: roles.length ? roles : DEFAULT_PORTFOLIO_DATA.roles,
+      tagline: document.getElementById('inputTagline').value.trim() || DEFAULT_PORTFOLIO_DATA.tagline,
+      location: document.getElementById('inputLocation').value.trim() || DEFAULT_PORTFOLIO_DATA.location,
+      email: document.getElementById('inputEmail').value.trim() || DEFAULT_PORTFOLIO_DATA.email
+    };
+
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(activeData));
+    } catch {
+      // Ignore storage quota errors
+    }
+
+    renderPortfolio(activeData);
+    startTypewriter(activeData.roles);
+    closeModal();
+  });
+
+  resetBtn.addEventListener('click', () => {
+    try {
+      localStorage.removeItem(STORAGE_KEY);
+    } catch {
+      // Ignore
+    }
+    activeData = structuredClone(DEFAULT_PORTFOLIO_DATA);
+    renderPortfolio(activeData);
+    startTypewriter(activeData.roles);
+    closeModal();
+  });
+}
+
+/* =========================================
+   Interactive Deep Space & Black Hole Canvas
+   ========================================= */
+
+function initSpaceCanvas() {
+  const canvas = document.getElementById('spaceCanvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let width = 0;
+  let height = 0;
+  let dpr = 1;
+  let rafId = null;
+  let time = 0;
+  let lastTs = 0;
+
+  const pointer = { x: 0, y: 0, tx: 0, ty: 0 };
+  let scrollProgress = 0;
+
+  // Starfield layers
+  let stars = [];
+  let diskParticles = [];
+  let lensedParticles = [];
+  let shootingStars = [];
+  let nextMeteorIn = 2.4;
+
+  function randomRange(min, max) {
+    return min + Math.random() * (max - min);
+  }
+
+  function resize() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    width = window.innerWidth;
+    height = window.innerHeight;
+    canvas.width = Math.floor(width * dpr);
+    canvas.height = Math.floor(height * dpr);
+    canvas.style.width = `${width}px`;
+    canvas.style.height = `${height}px`;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    buildSceneObjects();
+  }
+
+  function buildSceneObjects() {
+    const starCount = Math.min(Math.floor((width * height) / 4800), 360);
+    const palette = [
+      { r: 235, g: 244, b: 255 }, // crisp white-blue
+      { r: 196, g: 226, b: 255 }, // pale sapphire
+      { r: 255, g: 246, b: 232 }, // warm faint star
+      { r: 147, g: 210, b: 255 }  // sky star
+    ];
+
+    stars = Array.from({ length: starCount }, () => {
+      const layer = Math.random();
+      const depth = layer < 0.6 ? 0.22 : layer < 0.88 ? 0.55 : 0.95;
+      const color = palette[Math.floor(Math.random() * palette.length)];
+      return {
+        x: Math.random() * width,
+        y: Math.random() * height,
+        r: depth === 0.22 ? randomRange(0.45, 0.95) : depth === 0.55 ? randomRange(0.8, 1.45) : randomRange(1.2, 2.1),
+        alpha: depth === 0.22 ? randomRange(0.28, 0.65) : depth === 0.55 ? randomRange(0.45, 0.88) : randomRange(0.65, 1),
+        twinkleSpeed: randomRange(0.6, 2.1),
+        twinklePhase: Math.random() * Math.PI * 2,
+        driftX: (depth * -1.4 - 0.15) * (Math.random() * 0.4 + 0.8),
+        driftY: depth * 0.35,
+        depth,
+        color
+      };
+    });
+
+    // Accretion disk orbital particles
+    const diskCount = width < 640 ? 220 : 340;
+    diskParticles = Array.from({ length: diskCount }, () => {
+      const norm = Math.pow(Math.random(), 1.35);
+      const radiusFactor = 1.32 + norm * 2.55;
+      const speed = (0.9 / Math.pow(radiusFactor, 1.18)) * randomRange(0.85, 1.15);
+      return {
+        angle: Math.random() * Math.PI * 2,
+        radiusFactor,
+        speed,
+        arcLen: randomRange(0.08, 0.32),
+        size: randomRange(0.9, 2.6) * (1.15 - norm * 0.45),
+        alpha: randomRange(0.28, 0.92) * (1 - norm * 0.48),
+        temp: norm // 0 = hottest inner ring, 1 = cooler outer sapphire
+      };
+    });
+
+    // Gravitational lensing halo particles (bending above/below horizon)
+    const lensCount = width < 640 ? 70 : 120;
+    lensedParticles = Array.from({ length: lensCount }, () => {
+      const side = Math.random() < 0.5 ? 1 : -1; // upper or lower arch
+      return {
+        angle: Math.random() * Math.PI,
+        side,
+        radiusFactor: 1.07 + Math.pow(Math.random(), 1.6) * 0.72,
+        speed: randomRange(0.26, 0.72),
+        size: randomRange(0.8, 2.1),
+        alpha: randomRange(0.2, 0.72),
+        temp: Math.random()
+      };
+    });
+  }
+
+  function spawnShootingStar() {
+    const startX = randomRange(width * 0.15, width * 0.98);
+    const startY = randomRange(-20, height * 0.38);
+    const angle = randomRange(Math.PI * 0.72, Math.PI * 0.84);
+    const speed = randomRange(520, 860);
+    shootingStars.push({
+      x: startX,
+      y: startY,
+      vx: Math.cos(angle) * speed,
+      vy: Math.sin(angle) * speed,
+      len: randomRange(90, 180),
+      life: 0,
+      maxLife: randomRange(0.7, 1.15)
+    });
+  }
+
+  function drawNebula(cx, cy, bhRadius) {
+    // Subtle deep-sapphire cosmic haze (zero purple)
+    const g1 = ctx.createRadialGradient(
+      width * 0.18 + pointer.x * 16,
+      height * 0.28 + pointer.y * 12,
+      10,
+      width * 0.18,
+      height * 0.28,
+      Math.max(width, height) * 0.52
+    );
+    g1.addColorStop(0, 'rgba(14, 48, 108, 0.16)');
+    g1.addColorStop(0.5, 'rgba(6, 20, 52, 0.08)');
+    g1.addColorStop(1, 'rgba(2, 3, 8, 0)');
+    ctx.fillStyle = g1;
+    ctx.fillRect(0, 0, width, height);
+
+    const g2 = ctx.createRadialGradient(cx, cy, bhRadius * 0.4, cx, cy, bhRadius * 5.2);
+    g2.addColorStop(0, 'rgba(56, 189, 248, 0.16)');
+    g2.addColorStop(0.32, 'rgba(37, 99, 235, 0.11)');
+    g2.addColorStop(0.65, 'rgba(12, 34, 78, 0.05)');
+    g2.addColorStop(1, 'rgba(2, 3, 8, 0)');
+    ctx.fillStyle = g2;
+    ctx.fillRect(0, 0, width, height);
+  }
+
+  function drawStars(dt) {
+    for (let i = 0; i < stars.length; i++) {
+      const s = stars[i];
+      if (!prefersReduced) {
+        s.x += s.driftX * dt * 6;
+        s.y += s.driftY * dt * 6;
+        if (s.x < -4) s.x = width + 4;
+        if (s.y > height + 4) s.y = -4;
+      }
+
+      const px = s.x + pointer.x * s.depth * 24;
+      const py = s.y + pointer.y * s.depth * 18 - scrollProgress * s.depth * 90;
+      const wrappedY = ((py % height) + height) % height;
+      const twinkle = prefersReduced
+        ? 1
+        : 0.68 + 0.32 * Math.sin(time * s.twinkleSpeed + s.twinklePhase);
+      const a = Math.max(0.08, Math.min(1, s.alpha * twinkle));
+
+      ctx.fillStyle = `rgba(${s.color.r}, ${s.color.g}, ${s.color.b}, ${a.toFixed(3)})`;
+      ctx.beginPath();
+      ctx.arc(px, wrappedY, s.r, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Subtle crosshair glint on brightest foreground stars
+      if (s.depth > 0.85 && s.r > 1.55 && a > 0.72) {
+        ctx.strokeStyle = `rgba(186, 230, 253, ${(a * 0.32).toFixed(3)})`;
+        ctx.lineWidth = 0.7;
+        const arm = s.r * 3.4;
+        ctx.beginPath();
+        ctx.moveTo(px - arm, wrappedY);
+        ctx.lineTo(px + arm, wrappedY);
+        ctx.moveTo(px, wrappedY - arm);
+        ctx.lineTo(px, wrappedY + arm);
+        ctx.stroke();
+      }
+    }
+  }
+
+  function drawShootingStars(dt) {
+    if (!prefersReduced) {
+      nextMeteorIn -= dt;
+      if (nextMeteorIn <= 0) {
+        spawnShootingStar();
+        nextMeteorIn = randomRange(3.2, 7.5);
+      }
+    }
+
+    for (let i = shootingStars.length - 1; i >= 0; i--) {
+      const m = shootingStars[i];
+      m.life += dt;
+      if (m.life >= m.maxLife) {
+        shootingStars.splice(i, 1);
+        continue;
+      }
+      m.x += m.vx * dt;
+      m.y += m.vy * dt;
+
+      const p = m.life / m.maxLife;
+      const alpha = Math.sin(p * Math.PI);
+      const normLen = Math.hypot(m.vx, m.vy) || 1;
+      const tx = m.x - (m.vx / normLen) * m.len;
+      const ty = m.y - (m.vy / normLen) * m.len;
+
+      const grad = ctx.createLinearGradient(m.x, m.y, tx, ty);
+      grad.addColorStop(0, `rgba(224, 242, 254, ${(alpha * 0.95).toFixed(3)})`);
+      grad.addColorStop(0.28, `rgba(56, 189, 248, ${(alpha * 0.55).toFixed(3)})`);
+      grad.addColorStop(1, 'rgba(37, 99, 235, 0)');
+
+      ctx.strokeStyle = grad;
+      ctx.lineWidth = 1.8;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(m.x, m.y);
+      ctx.lineTo(tx, ty);
+      ctx.stroke();
+
+      ctx.fillStyle = `rgba(255, 255, 255, ${alpha.toFixed(3)})`;
+      ctx.beginPath();
+      ctx.arc(m.x, m.y, 1.8, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  function diskColor(temp, doppler, alpha) {
+    // Doppler beaming: approaching side shifts brighter ice-white/cyan, receding side shifts warm deeper amber/sapphire
+    const boost = 0.72 + doppler * 0.45;
+    const r = Math.min(255, Math.round((temp < 0.35 ? 225 : 105 + (1 - temp) * 100) * boost));
+    const g = Math.min(255, Math.round((temp < 0.35 ? 242 : 185 + (1 - temp) * 45) * boost));
+    const b = Math.min(255, Math.round((temp < 0.35 ? 255 : 248) * Math.min(1.12, boost)));
+    return `rgba(${r}, ${g}, ${b}, ${Math.min(1, alpha * boost).toFixed(3)})`;
+  }
+
+  function drawBlackHole(cx, cy, R, dt, visibility) {
+    const tilt = -0.24; // cinematic tilted plane
+    const flatten = 0.28; // disk perspective squash
+
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(tilt);
+    ctx.globalAlpha = visibility;
+
+    // 1. Rear Gravitational Lensing Arches (bent light over top & bottom of horizon)
+    ctx.save();
+    const archGrad = ctx.createRadialGradient(0, 0, R * 0.92, 0, 0, R * 1.95);
+    archGrad.addColorStop(0, 'rgba(224, 242, 254, 0.42)');
+    archGrad.addColorStop(0.24, 'rgba(56, 189, 248, 0.28)');
+    archGrad.addColorStop(0.62, 'rgba(37, 99, 235, 0.08)');
+    archGrad.addColorStop(1, 'rgba(2, 3, 8, 0)');
+    ctx.fillStyle = archGrad;
+    ctx.beginPath();
+    ctx.arc(0, 0, R * 1.95, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Crisp luminous lensed rings curving above and below
+    for (let ring = 0; ring < 3; ring++) {
+      const rr = R * (1.06 + ring * 0.14);
+      const a = 0.46 - ring * 0.14;
+      ctx.strokeStyle = `rgba(186, 230, 253, ${a.toFixed(3)})`;
+      ctx.lineWidth = ring === 0 ? 2.4 : 1.3;
+      ctx.beginPath();
+      ctx.ellipse(0, -R * 0.05, rr * 1.04, rr * 0.94, 0, Math.PI, Math.PI * 2);
+      ctx.stroke();
+
+      ctx.strokeStyle = `rgba(56, 189, 248, ${(a * 0.65).toFixed(3)})`;
+      ctx.lineWidth = ring === 0 ? 1.8 : 1;
+      ctx.beginPath();
+      ctx.ellipse(0, R * 0.04, rr * 1.02, rr * 0.72, 0, 0, Math.PI);
+      ctx.stroke();
+    }
+
+    // Animated lensed halo particles
+    for (let i = 0; i < lensedParticles.length; i++) {
+      const p = lensedParticles[i];
+      if (!prefersReduced) {
+        p.angle = (p.angle + p.speed * dt) % Math.PI;
+      }
+      const x = Math.cos(p.angle) * R * p.radiusFactor * 1.04;
+      const y = -Math.sin(p.angle) * R * p.radiusFactor * (p.side > 0 ? 0.95 : -0.74);
+      const fade = Math.sin(p.angle);
+      ctx.fillStyle = diskColor(p.temp * 0.7, fade * 0.75, p.alpha * fade);
+      ctx.beginPath();
+      ctx.arc(x, y, p.size, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+
+    // 2. Soft Feathered Back-Half Accretion Glow
+    ctx.save();
+    ctx.scale(1, flatten * 1.15);
+    const backDiskGrad = ctx.createRadialGradient(0, 0, R * 1.02, 0, 0, R * 3.9);
+    backDiskGrad.addColorStop(0, 'rgba(224, 242, 254, 0.5)');
+    backDiskGrad.addColorStop(0.22, 'rgba(125, 211, 252, 0.36)');
+    backDiskGrad.addColorStop(0.48, 'rgba(37, 99, 235, 0.16)');
+    backDiskGrad.addColorStop(0.82, 'rgba(14, 42, 92, 0.05)');
+    backDiskGrad.addColorStop(1, 'rgba(2, 3, 8, 0)');
+    ctx.fillStyle = backDiskGrad;
+    ctx.beginPath();
+    ctx.ellipse(0, 0, R * 3.9, R * 3.9, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+
+    // Helper for drawing half of the orbiting disk streaks
+    const drawDiskHalf = (front) => {
+      ctx.save();
+      ctx.scale(1, flatten);
+      ctx.lineCap = 'round';
+      for (let i = 0; i < diskParticles.length; i++) {
+        const p = diskParticles[i];
+        if (!prefersReduced && front) {
+          // Update orbital angle once per frame during front pass
+          p.angle = (p.angle + p.speed * dt) % (Math.PI * 2);
+        }
+        const sinA = Math.sin(p.angle);
+        const isFront = sinA >= 0;
+        if (isFront !== front) continue;
+
+        const cosA = Math.cos(p.angle);
+        // Doppler boost brighter on left approaching limb
+        const doppler = (-cosA + 1) * 0.5;
+        const rad = R * p.radiusFactor;
+        const startA = p.angle - p.arcLen * 0.5;
+        const endA = p.angle + p.arcLen * 0.5;
+
+        ctx.strokeStyle = diskColor(p.temp, doppler, p.alpha * (front ? 0.96 : 0.68));
+        ctx.lineWidth = p.size * (front ? 1.45 : 1.05);
+        ctx.beginPath();
+        ctx.arc(0, 0, rad, startA, endA);
+        ctx.stroke();
+      }
+      ctx.restore();
+    };
+
+    // Draw back half behind the black hole sphere
+    drawDiskHalf(false);
+
+    // 3. Pitch-Black Event Horizon Sphere
+    ctx.save();
+    const shadowGrad = ctx.createRadialGradient(-R * 0.06, -R * 0.06, R * 0.2, 0, 0, R);
+    shadowGrad.addColorStop(0, '#000000');
+    shadowGrad.addColorStop(0.84, '#000000');
+    shadowGrad.addColorStop(1, '#020612');
+    ctx.fillStyle = shadowGrad;
+    ctx.beginPath();
+    ctx.arc(0, 0, R, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Sharp razor-thin photon ring around the Event Horizon
+    ctx.strokeStyle = 'rgba(224, 242, 254, 0.88)';
+    ctx.lineWidth = 1.65;
+    ctx.shadowColor = 'rgba(56, 189, 248, 0.95)';
+    ctx.shadowBlur = 18;
+    ctx.beginPath();
+    ctx.arc(0, 0, R * 1.01, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.restore();
+
+    // 4. Feathered Front Accretion Band crossing organically across the Event Horizon
+    ctx.save();
+    ctx.beginPath();
+    ctx.ellipse(0, R * 0.14, R * 2.95, R * 0.34, 0, 0, Math.PI * 2);
+    const bandVert = ctx.createLinearGradient(0, -R * 0.18, 0, R * 0.48);
+    bandVert.addColorStop(0, 'rgba(2, 3, 8, 0)');
+    bandVert.addColorStop(0.32, 'rgba(56, 189, 248, 0.22)');
+    bandVert.addColorStop(0.52, 'rgba(224, 242, 254, 0.62)');
+    bandVert.addColorStop(0.72, 'rgba(56, 189, 248, 0.24)');
+    bandVert.addColorStop(1, 'rgba(2, 3, 8, 0)');
+    ctx.fillStyle = bandVert;
+    ctx.globalCompositeOperation = 'screen';
+    ctx.fill();
+
+    // Soft bright inner plasma ribbon sweeping across the front limb
+    ctx.beginPath();
+    ctx.ellipse(0, R * 0.16, R * 2.1, R * 0.12, 0, 0, Math.PI * 2);
+    const ribbonHoriz = ctx.createLinearGradient(-R * 2.1, 0, R * 2.1, 0);
+    ribbonHoriz.addColorStop(0, 'rgba(56, 189, 248, 0)');
+    ribbonHoriz.addColorStop(0.28, 'rgba(186, 230, 253, 0.72)');
+    ribbonHoriz.addColorStop(0.5, 'rgba(240, 249, 255, 0.56)');
+    ribbonHoriz.addColorStop(0.74, 'rgba(56, 189, 248, 0.38)');
+    ribbonHoriz.addColorStop(1, 'rgba(37, 99, 235, 0)');
+    ctx.fillStyle = ribbonHoriz;
+    ctx.filter = 'blur(5px)';
+    ctx.fill();
+    ctx.filter = 'none';
+    ctx.restore();
+
+    drawDiskHalf(true);
+
+    // Extra luminous core sheen on the approaching left edge
+    const flareX = -R * 1.12;
+    const flareGrad = ctx.createRadialGradient(flareX, R * 0.08, 0, flareX, R * 0.08, R * 0.92);
+    flareGrad.addColorStop(0, 'rgba(224, 242, 254, 0.44)');
+    flareGrad.addColorStop(0.42, 'rgba(56, 189, 248, 0.18)');
+    flareGrad.addColorStop(1, 'rgba(56, 189, 248, 0)');
+    ctx.fillStyle = flareGrad;
+    ctx.beginPath();
+    ctx.arc(flareX, R * 0.08, R * 0.92, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.restore();
+  }
+
+  function render(ts) {
+    if (!lastTs) lastTs = ts;
+    const dt = Math.min((ts - lastTs) / 1000, 0.05);
+    lastTs = ts;
+    time += dt;
+
+    // Smooth pointer parallax easing
+    pointer.x += (pointer.tx - pointer.x) * Math.min(1, dt * 4);
+    pointer.y += (pointer.ty - pointer.y) * Math.min(1, dt * 4);
+
+    // Scroll depth drift
+    const maxScroll = Math.max(height, 1);
+    scrollProgress = Math.min(1.8, window.scrollY / maxScroll);
+
+    // Deep obsidian black cosmos clear
+    ctx.fillStyle = '#020308';
+    ctx.fillRect(0, 0, width, height);
+
+    // Compute responsive black hole position & radius
+    const isMobile = width < 760;
+    const bhBaseX = isMobile ? width * 0.52 : width * 0.72;
+    const bhBaseY = isMobile ? height * 0.25 : height * 0.48;
+    const bhX = bhBaseX + pointer.x * 26 - scrollProgress * (isMobile ? 0 : 95);
+    const bhY = bhBaseY + pointer.y * 18 - scrollProgress * 150;
+    const bhRadius = Math.max(
+      46,
+      Math.min(isMobile ? width * 0.165 : Math.min(width, height) * 0.145, 112)
+    ) * Math.max(0.62, 1 - scrollProgress * 0.2);
+    const baseVis = isMobile ? 0.72 : 1;
+    const bhVisibility = Math.max(0.08, baseVis - scrollProgress * 0.88);
+
+    drawNebula(bhX, bhY, bhRadius);
+    drawStars(dt);
+    drawBlackHole(bhX, bhY, bhRadius, dt, bhVisibility);
+    drawShootingStars(dt);
+
+    if (!prefersReduced) {
+      rafId = requestAnimationFrame(render);
+    }
+  }
+
+  window.addEventListener('resize', resize);
+  window.addEventListener(
+    'pointermove',
+    (e) => {
+      pointer.tx = (e.clientX / Math.max(width, 1) - 0.5) * 2;
+      pointer.ty = (e.clientY / Math.max(height, 1) - 0.5) * 2;
+    },
+    { passive: true }
+  );
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden && rafId) {
+      cancelAnimationFrame(rafId);
+      rafId = null;
+    } else if (!document.hidden && !prefersReduced && !rafId) {
+      lastTs = 0;
+      rafId = requestAnimationFrame(render);
+    }
+  });
+
+  resize();
+  rafId = requestAnimationFrame(render);
+}
+
+/* =========================================
+   Bootstrap
+   ========================================= */
+
+document.addEventListener('DOMContentLoaded', () => {
+  renderPortfolio(activeData);
+  startTypewriter(activeData.roles);
+  initNavbar();
+  initEditorModal();
+  initSpaceCanvas();
+});
+
+  </script>
+</body>
+</html>
